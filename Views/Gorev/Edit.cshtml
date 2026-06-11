@@ -1,0 +1,41 @@
+@model Gorev
+@{
+    ViewData["Title"] = "Gorev Duzenle";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2>Gorev Duzenle</h2>
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label>Baslik</label>
+                    <input asp-for="Baslik" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Icerik</label>
+                    <textarea asp-for="Icerik" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Son Teslim Tarihi</label>
+                    <input asp-for="SonTeslimTarihi" type="datetime-local" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Durum</label>
+                    <select asp-for="Durum" class="form-control">
+                        <option value="Yapilacak">Yapilacak</option>
+                        <option value="Yapiliyor">Yapiliyor</option>
+                        <option value="Tamamlandi">Tamamlandi</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Atanan Personel</label>
+                    <select asp-for="AtananPersonelId" class="form-control" required>
+                        @foreach (var p in ViewBag.Personeller) { <option value="@p.Id">@p.AdSoyad</option> }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Guncelle</button>
+            </form>
+        </div>
+    </div>
+</div>

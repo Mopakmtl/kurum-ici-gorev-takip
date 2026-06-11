@@ -1,0 +1,19 @@
+@model Departman
+@{
+    ViewData["Title"] = "Departman Duzenle";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2>Departman Duzenle</h2>
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label>Departman Adi</label>
+                    <input asp-for="Ad" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Guncelle</button>
+            </form>
+        </div>
+    </div>
+</div>

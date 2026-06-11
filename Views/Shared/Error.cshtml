@@ -1,0 +1,9 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+<div class="text-center mt-5">
+    <h1 class="display-1 text-danger">500</h1>
+    <h2>Bir hata olustu</h2>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">Ana Sayfaya Don</a>
+</div>

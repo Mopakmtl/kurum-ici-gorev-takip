@@ -1,0 +1,90 @@
+@model List<Gorev>
+@{
+    ViewData["Title"] = "Gorevler";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-list-task"></i> Gorevler</h2>
+    <a href="@Url.Action("Create")" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Yeni Gorev</a>
+</div>
+
+<div class="card p-3 mb-4">
+    <form method="get" class="row g-3">
+        <div class="col-md-4">
+            <select name="durum" class="form-control" onchange="this.form.submit()">
+                <option value="">Tum Durumlar</option>
+                @foreach (var d in ViewBag.Durumlar)
+                {
+                    <option value="@d" selected="@(ViewBag.SeciliDurum == d)">@d</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select name="personelId" class="form-control" onchange="this.form.submit()">
+                <option value="">Tum Personel</option>
+                @foreach (var p in ViewBag.Personeller)
+                {
+                    <option value="@p.Id" selected="@(ViewBag.SeciliPersonel == p.Id)">@p.AdSoyad</option>
+                }
+            </select>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="kanban-col kanban-todo">
+            <h5 class="text-center mb-3"><span class="badge bg-warning text-dark">Yapilacak</span></h5>
+            @foreach (var g in Model.Where(x => x.Durum == "Yapilacak"))
+            {
+                <div class="task-card">
+                    <h6>@g.Baslik</h6>
+                    <small>@g.Icerik?.Substring(0, Math.Min(50, g.Icerik?.Length ?? 0))...</small><br />
+                    <small class="text-muted">@g.AtananPersonel?.AdSoyad</small><br />
+                    <small class="text-danger">Son: @g.SonTeslimTarihi.ToShortDateString()</small>
+                    <div class="mt-2">
+                        <form method="post" action="@Url.Action("DurumGuncelle")" style="display:inline">
+                            <input type="hidden" name="id" value="@g.Id" />
+                            <input type="hidden" name="durum" value="Yapiliyor" />
+                            <button type="submit" class="btn btn-primary btn-sm">Basla</button>
+                        </form>
+                        <a href="@Url.Action("Edit", new { id = g.Id })" class="btn btn-outline-primary btn-sm">Duzenle</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kanban-col kanban-doing">
+            <h5 class="text-center mb-3"><span class="badge bg-primary">Yapiliyor</span></h5>
+            @foreach (var g in Model.Where(x => x.Durum == "Yapiliyor"))
+            {
+                <div class="task-card">
+                    <h6>@g.Baslik</h6>
+                    <small>@g.Icerik?.Substring(0, Math.Min(50, g.Icerik?.Length ?? 0))...</small><br />
+                    <small class="text-muted">@g.AtananPersonel?.AdSoyad</small>
+                    <div class="mt-2">
+                        <form method="post" action="@Url.Action("DurumGuncelle")" style="display:inline">
+                            <input type="hidden" name="id" value="@g.Id" />
+                            <input type="hidden" name="durum" value="Tamamlandi" />
+                            <button type="submit" class="btn btn-success btn-sm">Tamamla</button>
+                        </form>
+                        <a href="@Url.Action("Edit", new { id = g.Id })" class="btn btn-outline-primary btn-sm">Duzenle</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kanban-col kanban-done">
+            <h5 class="text-center mb-3"><span class="badge bg-success">Tamamlandi</span></h5>
+            @foreach (var g in Model.Where(x => x.Durum == "Tamamlandi"))
+            {
+                <div class="task-card">
+                    <h6>@g.Baslik</h6>
+                    <small>@g.Icerik?.Substring(0, Math.Min(50, g.Icerik?.Length ?? 0))...</small><br />
+                    <small class="text-muted">@g.AtananPersonel?.AdSoyad</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>

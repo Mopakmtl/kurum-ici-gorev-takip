@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Personel Giris";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">Personel Girisi</h2>
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+            <form method="post">
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Sifre</label>
+                    <input type="password" name="sifre" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Giris Yap</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+@model List<Departman>
+@{
+    ViewData["Title"] = "Departmanlar";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-building"></i> Departmanlar</h2>
+    <a href="@Url.Action("Create")" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Yeni Departman</a>
+</div>
+<div class="row g-3">
+    @foreach (var d in Model)
+    {
+        <div class="col-md-4">
+            <div class="card p-4">
+                <h4>@d.Ad</h4>
+                <div class="mt-3">
+                    <a href="@Url.Action("Edit", new { id = d.Id })" class="btn btn-primary btn-sm">Duzenle</a>
+                    <a href="@Url.Action("Delete", new { id = d.Id })" class="btn btn-danger btn-sm" onclick="return confirm('Emin misiniz?')">Sil</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

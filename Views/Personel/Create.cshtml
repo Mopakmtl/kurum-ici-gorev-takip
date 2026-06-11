@@ -1,0 +1,38 @@
+@model Personel
+@{
+    ViewData["Title"] = "Personel Ekle";
+}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h2>Yeni Personel</h2>
+            <form method="post">
+                <div class="mb-3">
+                    <label>Ad Soyad</label>
+                    <input asp-for="AdSoyad" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input asp-for="Email" type="email" class="form-control" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label>Sifre</label>
+                    <input asp-for="Sifre" type="password" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Unvan</label>
+                    <input asp-for="Unvan" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label>Departman</label>
+                    <select asp-for="DepartmanId" class="form-control" required>
+                        <option value="">Seciniz</option>
+                        @foreach (var d in ViewBag.Departmanlar) { <option value="@d.Id">@d.Ad</option> }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Kaydet</button>
+            </form>
+        </div>
+    </div>
+</div>
